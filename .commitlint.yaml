@@ -1,0 +1,54 @@
+version: v0.9.0
+formatter: default
+
+rules:
+  - type-enum
+  - scope-enum
+  - scope-empty
+  - header-max-length
+  - subject-full-stop
+  - subject-case
+
+severity:
+  default: error
+
+settings:
+  type-enum:
+    argument:
+      - feat
+      - fix
+      - scaffold
+      - infra
+      - security
+      - ci
+      - docs
+      - refactor
+      - chore
+      - deps
+      - release
+  
+  scope-enum:
+    argument:
+      - cli
+      - template-go
+      - template-python
+      - docker
+      - kubernetes
+      - ci
+      - security
+      - docs
+      - repo
+  
+  scope-empty:
+    level: never
+  
+  header-max-length:
+    argument: 72
+  
+  subject-full-stop:
+    argument: "."
+    level: never
+  
+  subject-case:
+    argument:
+      - lower-case

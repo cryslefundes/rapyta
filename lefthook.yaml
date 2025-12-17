@@ -1,0 +1,78 @@
+# 1. PRE-COMMIT
+pre-commit:
+  parallel: true
+  commands:
+    gofmt:
+      glob: "*.go"
+      run: gofmt -w {staged_files}
+      stage_fixed: true
+    
+    golangci-lint:
+      glob: "*.go"
+      run: golangci-lint run --fix {staged_files}
+      stage_fixed: true
+    
+    test:
+      glob: "*.go"
+      run: go test -race -short ./...
+    
+    gosec:
+      glob: "*.go"
+      run: gosec -quiet {staged_files}
+    
+    typos:
+      glob: "*.md"
+      run: typos --write-changes {staged_files}
+      stage_fixed: true
+
+# 2. COMMIT-MSG
+commit-msg:
+  commands:
+    commitlint:
+      run: commitlint lint --message="$(cat {1})"
+
+# 3. PRE-PUSH
+pre-push:
+  commands:
+    test-all:
+      run: go test -v -race -coverprofile=coverage.out ./...
+    
+    build:
+      run: go build -v ./cmd/rapyta
+    
+    govulncheck:
+      run: govulncheck ./...
+    
+    go-mod-tidy:
+      run: |
+        go mod tidy
+        git diff --exit-code go.mod go.sum
+
+# 4. POST-COMMIT
+post-commit:
+  commands:
+    notify:
+      run: echo "✅ Commit realizado com sucesso!"
+
+# 5. POST-CHECKOUT
+post-checkout:
+  commands:
+    deps-check:
+      run: go mod download
+
+# 6. POST-MERGE
+post-merge:
+  commands:
+    deps-install:
+      run: go mod tidy && go mod download
+
+# 7. GLOBAL CONFIG
+output:
+  - execution
+  - execution_out
+  - success
+  - failure
+  - summary
+
+no_tty: true
+colors: true
