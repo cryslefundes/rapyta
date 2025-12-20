@@ -32,8 +32,8 @@ settings:
       - cli
       - template-go
       - template-python
-      - docker
-      - kubernetes
+      - build
+      - release
       - ci
       - security
       - docs
