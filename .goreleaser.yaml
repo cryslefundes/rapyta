@@ -1,13 +1,27 @@
 project_name: rapyta
+version: 2
 
 before:
   hooks:
     - go mod tidy
+    - git --no-pager diff --exit-code go.mod go.sum
+
+gomod:
+  proxy: true
+
+sboms:
+  - artifacts: binary
 
 builds:
-  - id: cli
+  - id: rapyta
     main: ./cmd/cli/main.go
-    binary: rapyta
+    binary: rapyta-{{ .Os }}-{{ .Arch }}
+    no_unique_dist_dir: true
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    mod_timestamp: "{{ .CommitTimestamp }}"
     goos:
       - linux
       - darwin
@@ -15,12 +29,65 @@ builds:
     goarch:
       - amd64
       - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/cryslefundes/rapyta/internal/cli.Version={{ .Version }}
+      - -X github.com/cryslefundes/rapyta/internal/cli.Built={{ .Date }}
+
+signs:
+  - id: rapyta
+    artifacts: binary
+    signature: "${artifact}.sig"
+    certificate: "${artifact}.pem"
+    cmd: cosign
+    args:
+      [
+        "sign-blob",
+        "--yes",
+        "--output-signature",
+        "${artifact}.sig",
+        "--output-certificate",
+        "${artifact}.pem",
+        "${artifact}",
+      ]
+
+  - id: checksum
+    artifacts: checksum
+    signature: "${artifact}.sig"
+    certificate: "${artifact}.pem"
+    cmd: cosign
+    args:
+      [
+        "sign-blob",
+        "--yes",
+        "--output-signature",
+        "${artifact}.sig",
+        "--output-certificate",
+        "${artifact}.pem",
+        "${artifact}",
+      ]
 
 archives:
-  - format: tar.gz
-    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+  - formats:
+      - binary
+    name_template: "{{ .Binary }}"
+    allow_different_binary_count: true
+
+checksum:
+  name_template: "{{ .ProjectName }}_checksums.txt"
+
+snapshot:
+  version_template: SNAPSHOT-{{ .ShortCommit }}
+
+changelog:
+  disable: true
 
 release:
+  mode: append
+  skip_upload: false
+  draft: false
+  prerelease: auto
+
   github:
     owner: cryslefundes
     name: rapyta
