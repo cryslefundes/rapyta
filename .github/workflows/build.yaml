@@ -40,9 +40,8 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v6.1.1
         with:
-          version: latest
-          only-new-issues: true
-          skip-cache: false
+          version: v2.6
+
   ci:
     name: Build
     runs-on: ubuntu-latest
