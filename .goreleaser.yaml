@@ -14,7 +14,7 @@ sboms:
 
 builds:
   - id: rapyta
-    main: ./cmd/cli/main.go
+    main: ./cmd/rapyta/main.go
     binary: rapyta-{{ .Os }}-{{ .Arch }}
     no_unique_dist_dir: true
     env:
