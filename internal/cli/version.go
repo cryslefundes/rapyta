@@ -18,9 +18,15 @@ var versionCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		out := cmd.OutOrStdout()
 
-		fmt.Fprintf(out, "Version:          %s\n", version)
-		fmt.Fprintf(out, "Built:            %s\n", built)
-		fmt.Fprintf(out, "OS/Arch:          %s/%s\n", runtime.GOOS, runtime.GOARCH)
+		if _, err := fmt.Fprintf(out, "Version:          %s\n", version); err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(out, "Built:            %s\n", built); err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(out, "OS/Arch:          %s/%s\n", runtime.GOOS, runtime.GOARCH); err != nil {
+			return err
+		}
 
 		return nil
 	},
