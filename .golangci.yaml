@@ -24,10 +24,6 @@ linters:
     - unconvert
     - unparam
     - nakedret
-    
-  disable:
-    - typecheck
-    - gochecknoinits
 
   settings:
     errcheck:
