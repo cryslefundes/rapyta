@@ -2,11 +2,9 @@
   "release-type": "go",
   "include-v-in-tag": true,
   "changelog-path": "CHANGELOG.md",
-  "release-as": "0.1.0",
   "pull-request-title-pattern": "chore: release ${version}",
   "packages": {
     ".": {
-      "package-name": "rapyta",
       "changelog-sections": [
         {
           "type": "feat",
