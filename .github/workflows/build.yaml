@@ -105,7 +105,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@v3.8.1 # v3.8.1
+        uses: sigstore/cosign-installer@v4.1.0 # v3.8.1
 
       - name: Install Syft
         uses: anchore/sbom-action/download-syft@v0.20.10 # v0.20.10
